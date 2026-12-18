@@ -43,10 +43,14 @@ module ViewComponentContrib
       # ViewComponent (v4.18+) reads the virtual path when a component class is defined,
       # before its body sets i18n_namespace or i18n_scope, so the writers reset it
       def virtual_path
-        @contrib_virtual_path ||= [
+        path = [
           i18n_namespace,
           *contrib_i18n_scope
         ].join(".")
+
+        return path unless name
+
+        @contrib_virtual_path ||= path
       end
     end
   end

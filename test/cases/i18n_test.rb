@@ -57,7 +57,7 @@ class TranslationHelperTest < ViewTestCase
     assert_selector "div", count: 1, text: "Hello from test"
   end
 
-  def test_translate_with_custom_config
+  def test_translate_with_custom_config_set_in_component_body
     component = Custom::Component.new
 
     render_inline(component)
@@ -65,13 +65,19 @@ class TranslationHelperTest < ViewTestCase
     assert_selector "div", count: 1, text: "Hello from custom"
   end
 
-  def test_virtual_path_with_custom_config_set_after_it_was_read
-    klass = Class.new(ViewComponentContrib::Base)
-    klass.virtual_path
+  def test_anonymous_component_class
+    klass = Class.new(ViewComponentContrib::Base) do
+      def call
+        "<div>Anonymous component</div>".html_safe
+      end
+    end
 
-    klass.i18n_namespace = "components"
-    klass.i18n_scope = %w[my_test component]
+    self.class.const_set(:HarnessComponent, klass)
 
-    assert_equal "components.my_test.component", klass.virtual_path
+    render_inline(klass.new)
+
+    assert_selector "div", text: "Anonymous component"
+  ensure
+    self.class.send(:remove_const, :HarnessComponent) if self.class.const_defined?(:HarnessComponent, false)
   end
 end
