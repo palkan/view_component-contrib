@@ -2,6 +2,10 @@
 
 ## master
 
+## 0.2.6 (2026-12-18)
+
+- Fix TranslationHelper usage in anonymous component classes.
+
 - Fix `i18n_scope` and `i18n_namespace` being ignored with view_component v4.18+, and defining anonymous components raising `NoMethodError`. ([@anthony0030][])
 
 ## 0.2.5 (2025-08-11)
